@@ -72,7 +72,7 @@ return on;
 }
 function drawHUD(){
 const k=SR.w/W,fs=clamp(BU*(PORT?1.05:.95),10,20),rh=fs*1.5,mh=maxHP(),mm=maxMP();
-const cw=PORT?clamp(Math.min(VW*.72/GW,VH*.2/(.6*GH)),8,30):clamp(VR.w*.2/GW,5,12),mapW=cw*GW,mapH=cw*.6*GH;
+const cw=PORT?clamp(Math.min(VW*.72/GW,VH*.075/(.6*GH)),4,30):clamp(VR.w*.2/GW,5,12),mapW=cw*GW,mapH=cw*.6*GH;
 let hx=PORT?8+SAL:VR.x+8+SAL,hy=PORT?VR.y+VR.h+8:VR.y+8,hw=PORT?VW-16-SAL-SAR:clamp(VR.w*.34,170,300);
 if(!PORT){u.fillStyle='rgba(6,4,16,.62)';rr(hx-4,hy-4,hw+8,rh*4+8,8);u.fill();}
 const lab=36*fs/11;
@@ -87,7 +87,7 @@ tx(sb,hx,y2+fs,fs*.95,'#d8d0ff');tx('🧪'+S.pots+'  💧'+S.eth+(S.fam?'  👻'
 HUDH=rh*4;
 if(mode==='play'){const near=NPC&&nearNPC()?'🛒 상점':(SVS.some(nearS)?'💾 저장':'');if(near!==ctxS){ctxS=near;ctxEl.style.display=near?'flex':'none';if(near)ctxEl.textContent=near;ctxEl.dataset.k=near==='💾 저장'?'up':'up';}}else if(ctxS){ctxS='';ctxEl.style.display='none';}
 if(cfg.mm){
-const mx=PORT?(VW-mapW)/2:VR.x+VR.w-mapW-8-SAR,my=PORT?hy+rh*4+fs*2:VR.y+8;
+const mx=PORT?(VW-mapW)/2:VR.x+VR.w-mapW-8-SAR,my=PORT?hy+rh*4+fs*.6:VR.y+8;
 u.fillStyle='rgba(6,4,16,.62)';rr(mx-4,my-4,mapW+8,mapH+8,6);u.fill();
 drawMap(mx,my,cw,cw*.6,true);
 }
@@ -150,7 +150,7 @@ KV.draw(u,VW,VH,T0,y-8,SAT);
 if(li){btn(bx,y,bw,bh,'▶ 다시 가지러 가기 · '+rankN(li.level)+' Lv '+li.level,()=>contSlot(cfg.last),{pri:true});y+=bh+gp}
 btn(bx,y,bw,bh,li?'다른 사원증으로':'▶ 가지러 가기',()=>{slotSel=-1;go('slots',1);},li?undefined:{pri:true});y+=bh+gp;
 btn(bx,y,bw,bh,'⚔ 온라인 대전',()=>Match.open(),{col:'#7a2f6a'});y+=bh+gp;
-btn(bx,y,hw,bh,'⚙ 설정',()=>go('settings',1));btn(bx+hw+gp,y,hw,bh,'❔ 조작법',()=>go('help',1));if(DPRotate.can)btn(bx+(hw+gp)*2,y,hw,bh,'화면 회전',()=>DPRotate.toggle());
+btn(bx,y,hw,bh,'⚙ 설정',()=>DPSettings.open());btn(bx+hw+gp,y,hw,bh,'❔ 조작법',()=>go('help',1));if(DPRotate.can)btn(bx+(hw+gp)*2,y,hw,bh,'화면 회전',()=>DPRotate.toggle());
 return}
 const tt=clamp((T0-titleT0)/.9,0,1),ez=1-Math.pow(1-tt,3);
 u.fillStyle='rgba(0,0,10,.25)';u.fillRect(0,0,VW,VH);
@@ -175,7 +175,7 @@ const bw=Math.min(340,VW*(wide?.4:.84)),bh=clamp(BU*3.1,40,58),gap=10,bx=wide?VW
 const li=cfg.last>=0?slotInfo[cfg.last]:null,it=[];
 if(li)it.push(['▶ 이어서 찾기 · '+rankN(li.level)+' Lv '+li.level,()=>contSlot(cfg.last),{pri:true}]);
 it.push(['🏢 '+(li?'처음부터 찾기':'가지러 가기'),()=>{slotSel=-1;go('slots',1);},li?null:{pri:true}]);
-it.push(['⚙ 설정',()=>go('settings',1)]);
+it.push(['⚙ 설정',()=>DPSettings.open()]);
 it.push(['❔ 조작법',()=>go('help',1)]);
 const tkH=Math.round(BU*2.1);
 const by=wide?(VH-tkH-it.length*(bh+gap))/2:Math.max(cyL+lsz*.45+BU*2.2+BU*2.4,VH*.38);
@@ -193,7 +193,7 @@ u.fillStyle='#e0304a';u.fillRect(0,VH-tkH,BU*4.2,tkH);tx('안내',BU*2.1,VH-tkH*
 function drawMenu(){
 const b=scr_('메뉴',()=>go('play'));
 const TABS=['⚔ 장비','📖 도감','🏆 업적','⚙ 설정','❔ 도움'],th=BU*2.5,tw=(b.w-4*6)/5;
-TABS.forEach((t,i)=>btn(b.x+i*(tw+6),b.y,tw,th,t,()=>{tab=i;sc={};navI=6;navFollow=true;},{col:i===tab?'rgba(120,90,230,.95)':null,sz:BU*.95}));
+TABS.forEach((t,i)=>btn(b.x+i*(tw+6),b.y,tw,th,t,()=>{if(i===3){DPSettings.open();return}tab=i;sc={};navI=6;navFollow=true;},{col:i===tab?'rgba(120,90,230,.95)':null,sz:BU*.95}));
 const ly=b.y+th+8,lh=b.h-th-8-BU*3.1;
 if(tab===0)list('eq',b.x,ly,b.w,lh,BU*2.3,eqRows(),eqRow);
 else if(tab===1){
@@ -221,8 +221,7 @@ tx(d?'✓ 달성':'○',x+w-12,y+h/2+BU*.36,BU,d?'#80ff90':'#8a86a0','right',tru
 return on;
 });
 tx('달성 '+ACH.filter(a=>S.ach[a.id]).length+' / '+ACH.length,b.x+b.w,ly-6,BU*.85,'#c0b8e8','right');
-}else if(tab===3)setBody({x:b.x,y:ly,w:b.w,h:lh},'set2');
-else helpBody({x:b.x,y:ly,w:b.w,h:lh},'help2');
+}else helpBody({x:b.x,y:ly,w:b.w,h:lh},'help2');
 btn(b.x,b.y+b.h-BU*2.8,b.w,BU*2.8,'저장하고 타이틀로',()=>{writeSave();refreshSave();setTrack('castle',0);go('title',0);});
 }
 function drawShop(){

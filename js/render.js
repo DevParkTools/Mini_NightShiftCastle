@@ -234,7 +234,6 @@ switch(mode){
 case 'title':drawTitle();break;
 case 'slots':drawSlots();break;
 case 'diff':drawDiff();break;
-case 'settings':setBody(scr_('설정',()=>go('title',0)),'set');break;
 case 'help':helpBody(scr_('조작법',()=>go('title',0)),'help');break;
 case 'menu':drawMenu();break;
 case 'shop':drawShop();break;
@@ -259,12 +258,12 @@ if(nx!==panX||ny!==panY){panX=nx;panY=ny;cv.style.left=-nx+'px';cv.style.top=-ny
 SR={x:VR.x-panX,y:VR.y-panY,w:CWd,h:CHd};
 }
 if(FULLM.has(mode))drawTitleBG();
-else if(R&&P&&mode!=='settings'&&mode!=='help'){drawWorld();if(fz>0){g.fillStyle='rgba(110,170,255,.14)';g.fillRect(0,0,W,H);}if(slow>0){g.fillStyle='rgba(120,200,255,.08)';g.fillRect(0,0,W,H);}if(bmOn()){g.fillStyle='rgba(170,10,30,.17)';g.fillRect(0,0,W,H);}}
+else if(R&&P&&mode!=='help'){drawWorld();if(fz>0){g.fillStyle='rgba(110,170,255,.14)';g.fillRect(0,0,W,H);}if(slow>0){g.fillStyle='rgba(120,200,255,.08)';g.fillRect(0,0,W,H);}if(bmOn()){g.fillStyle='rgba(170,10,30,.17)';g.fillRect(0,0,W,H);}}
 else{g.fillStyle='#000';g.fillRect(0,0,W,H);}
 drawUI();
 }
 function layout(){
-VW=innerWidth;VH=innerHeight;DPR=Math.min(3,window.devicePixelRatio||1);PORT=VH>VW*1.1;
+VW=innerWidth;VH=innerHeight;DPR=DPQuality.ratio;PORT=VH>VW*1.1;
 let w,h,x,y;
 readSA();
 let vw,vh;
@@ -276,7 +275,7 @@ VR={x,y,w:vw,h:vh};CWd=w;CHd=h;panX=0;panY=0;
 SR={x,y,w,h};
 stage.style.width=Math.round(vw)+'px';stage.style.height=Math.round(vh)+'px';stage.style.left=Math.round(x)+'px';stage.style.top=Math.round(y)+'px';
 cv.style.width=Math.round(w)+'px';cv.style.height=Math.round(h)+'px';cv.style.left='0px';cv.style.top='0px';
-RS=clamp(Math.round(w*DPR/W),1,[4,6,3,1][cfg.q]||4);
+RS=clamp(Math.round(w*DPR/W),1,6);
 if(cv.width!==W*RS){cv.width=W*RS;cv.height=H*RS;}
 g.setTransform(RS,0,0,RS,0,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='medium';
 uc.width=Math.round(VW*DPR);uc.height=Math.round(VH*DPR);

@@ -1,8 +1,8 @@
 'use strict';
 function loadImg(s,cb){const i=new Image();i.onload=()=>cb(i);i.src=s;}
 function loadGfx(){
-loadImg(GFXD.atlas,i=>{ATL=i;GWHITE.width=i.width;GWHITE.height=i.height;const x=GWHITE.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#ffffff';x.fillRect(0,0,i.width,i.height);});
-for(const k in GFXD.tiles)loadImg(GFXD.tiles[k],i=>{const a=[];for(let v=0;v<7;v++){const c=mk(64,64);c.getContext('2d').drawImage(i,v*64,0,64,64,0,0,64,64);a.push(c);}TS[k]=a;});
+loadImg(GFXD.atlas,i=>{for(const k in GFXD.meta){const m=GFXD.meta[k];for(let j=0;j<7;j++)m[j]*=2;}ATL=i;GWHITE.width=i.width;GWHITE.height=i.height;const x=GWHITE.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#ffffff';x.fillRect(0,0,i.width,i.height);});
+for(const k in GFXD.tiles)loadImg(GFXD.tiles[k],i=>{const a=[];const z=i.height;for(let v=0;v<7;v++){const c=mk(z,z);c.getContext('2d').drawImage(i,v*z,0,z,z,0,0,z,z);a.push(c);}TS[k]=a;});
 for(const k in GFXD.bg)loadImg(GFXD.bg[k],i=>{BG[k]=i;});
 loadImg(GFXD.castle,i=>{CASTLE=i;});
 }
