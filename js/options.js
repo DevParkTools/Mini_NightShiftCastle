@@ -10,6 +10,7 @@ rows:[
 cfgSwitch('sound','소리 끄기','mute'),
 cfgRange('sound','배경음','bgm',0,1),
 cfgRange('sound','효과음','sfx',0,1),
+DPFX.row,
 cfgSwitch('screen','화면 채우기','fill','위아래를 조금 잘라 크게 보여 줍니다'),
 cfgSwitch('screen','화면 흔들림','shake'),
 cfgSwitch('screen','데미지 숫자','dn'),

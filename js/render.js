@@ -27,8 +27,11 @@ const k=1/m[6],s=Math.min(1.35,len/(m[2]*k-m[4]*k));
 g.drawImage(ATL,m[0],m[1],m[2],m[3],-m[4]*k*s+2,-m[5]*k*s,m[2]*k*s,m[3]*k*s);
 g.restore();
 }
+const dsR=new DPFX.Ribbon(14);
 function drawPlayer(){
 const p=P,f=p.face,cx=p.x+p.w/2-ox,foot=p.y+22-oy;
+if(p.dashT>0)dsR.push(p.x+p.w/2,p.y+11,50);else dsR.fade();
+dsR.draw(g,ox,oy,17,'#8fb0ff',.6);
 if(p.hurtT<=0&&p.inv>0&&p.dashT<=0&&Math.floor(p.inv*18)%2)return;
 const run=p.on&&Math.abs(p.vx)>8;
 let n;
@@ -89,6 +92,7 @@ break;}
 }
 function drawPP(p){
 const x=p.x-ox,y=p.y-oy,f=p.vx>=0?1:-1;
+if(p.k!=='flame')DPFX.streak(g,x+5,y+4,p.vx,p.vy||0,20,6,'#bfd4ff',.6);
 if(p.k==='dagger')art('dagger',x+(f>0?0:8),y+4,f);
 else if(p.k==='axe')art('p_axe',x+5,y+5,f,false,T0*16);
 else if(p.k==='orb'){drawGlow(x+3,y+3,.5);art('p_orb',x,y+6,1);}
@@ -97,11 +101,18 @@ else if(p.k==='flame'){drawGlow(x+8,y+8,.45);art(FLAMEF[Math.floor(T0*14+p.x)%3]
 else art('cross',x+6,y+6,1,false,T0*9);
 }
 function drawVig(){g.drawImage(VIG,0,0);}
+const wall1=(x,y)=>tAt(x,y)===1;
+function skyClouds(){
+g.globalAlpha=.5;
+for(let i=0;i<4;i++){const w=130+i*26,p=320+w*2;g.drawImage(DPFX.cloud(i%3,'#8d9ee0','#141a3a'),(((i*151+T0*(4+i)-cam.x*.2)%p)+p)%p-w,-14+i*11,w,w*.42);}
+g.globalAlpha=1;
+}
 function drawWorld(){
 const th=TD[R.theme],bg=scaled(R.theme);
 g.fillStyle=th.a;g.fillRect(0,0,W,H);
 const bx=-Math.floor((cam.x*.35)%320),by=-Math.floor((cam.y*.25)%192);
 if(bg)for(let i=0;i<=1;i++)for(let j=0;j<=1;j++)g.drawImage(bg,bx+i*320,by+j*192,320,192);
+if(th.m==='out'&&DPFX.on)skyClouds();
 const ts=scaledT(R.theme);
 const tx0=Math.floor(ox/T),ty0=Math.floor(oy/T);
 for(let ty=ty0;ty<=ty0+12;ty++)for(let tx=tx0;tx<=tx0+20;tx++){
@@ -113,6 +124,10 @@ else if(t===2)v=3;else if(t===3)v=4;else if(t===4)v=5;else v=6;
 const cr=cellRoom[Math.floor(ty/CH)*GW+Math.floor(tx/CW)];
 const set=cr>=0?scaledT(rooms[cr].theme):ts;
 if(set)g.drawImage(set[v],tx*T-ox,ty*T-oy,16,16);
+}
+if(DPFX.on)for(let ty=ty0;ty<=ty0+12;ty++)for(let tx=tx0;tx<=tx0+20;tx++){
+if(tx<0||ty<0||tx>=TW||ty>=TH||tiles[ty*TW+tx]===1)continue;
+const m=DPFX.aoMask(wall1,tx,ty);if(m)g.drawImage(DPFX.ao(m),tx*T-ox,ty*T-oy,16,16);
 }
 for(const s of SVS){
 const x=s.x-ox,y=s.y-oy;
@@ -147,6 +162,8 @@ for(const p of PT){g.globalAlpha=clamp(p.l/p.m,0,1);g.fillStyle=p.c;g.fillRect(M
 g.globalAlpha=1;
 weather(th);
 drawVig();
+if(cfg.shake)DPFX.rise(P.dashT>DASHT*.8?.19:shake,.18,.4,(P.x-ox)/W,(P.y+10-oy)/H);
+DPFX.radial(g,cv);
 }
 function tx(s,x,y,sz,col,al,bold){u.font=fnt(sz,bold);u.textAlign=al||'left';u.fillStyle=col;u.fillText(s,x,y);}
 function txo(s,x,y,sz,col,al,bold){u.font=fnt(sz,bold);u.textAlign=al||'left';u.lineWidth=Math.max(2,sz*.22);u.strokeStyle='rgba(0,0,0,.85)';u.lineJoin='round';u.strokeText(s,x,y);u.fillStyle=col;u.fillText(s,x,y);}
