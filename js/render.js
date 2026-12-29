@@ -162,7 +162,7 @@ for(const p of PT){g.globalAlpha=clamp(p.l/p.m,0,1);g.fillStyle=p.c;g.fillRect(M
 g.globalAlpha=1;
 weather(th);
 drawVig();
-if(cfg.shake)DPFX.rise(P.dashT>DASHT*.8?.19:shake,.18,.4,(P.x-ox)/W,(P.y+10-oy)/H);
+if(cfg.shake)DPFX.rise(shake,.18,.4,(P.x-ox)/W,(P.y+10-oy)/H);
 DPFX.radial(g,cv);
 }
 function tx(s,x,y,sz,col,al,bold){u.font=fnt(sz,bold);u.textAlign=al||'left';u.fillStyle=col;u.fillText(s,x,y);}
@@ -265,7 +265,7 @@ if(navI>=nav.length)navI=Math.max(0,nav.length-1);
 function render(){
 g.setTransform(RS,0,0,RS,0,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='medium';
 let sx=0,sy=0;
-if(shake>0&&cfg.shake){sx=Math.round(rnd(-1.5,1.5));sy=Math.round(rnd(-1.5,1.5));}
+if(shake>0&&cfg.shake){sx=Math.round(rnd(-.8,.8));sy=Math.round(rnd(-.8,.8));}
 ox=Math.round(cam.x)+sx;oy=Math.round(cam.y)+sy;
 if(FULLM.has(mode)){if(panX||panY){panX=0;panY=0;cv.style.left='0px';cv.style.top='0px';SR={x:VR.x,y:VR.y,w:CWd,h:CHd};}}
 else{
