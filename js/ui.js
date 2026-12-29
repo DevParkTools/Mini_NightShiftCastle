@@ -145,12 +145,12 @@ btn(px+pw-bw-10,py+8,bw,bh,'✕ 닫기',back,{sz:BU*.95});
 return{x:px+12,y:py+BU*3.4,w:pw-24,h:ph-BU*3.4-12,hx:px+pw-bw-24,hy:py+BU*2.2};
 }
 function drawTitle(){
-{const lnd=VW>VH*1.1,li=cfg.last>=0?slotInfo[cfg.last]:null,gp=9,bw=Math.min(VW*(lnd?.42:.86),400),n=li?4:3,bh=Math.min(clamp(BU*3.1,40,58),lnd?(VH*.42)/n-gp:99),bx=(lnd?VW*.74:VW/2)-bw/2,hw=(bw-gp)/2;let y=VH-n*(bh+gp)-(lnd?VH*.05:VH*.03);
+{const lnd=VW>VH*1.1,li=cfg.last>=0?slotInfo[cfg.last]:null,gp=9,bw=Math.min(VW*(lnd?.42:.86),400),n=li?4:3,bh=Math.min(clamp(BU*3.1,40,58),lnd?(VH*.42)/n-gp:99),bx=(lnd?VW*.74:VW/2)-bw/2,hw=DPRotate.can?(bw-gp*2)/3:(bw-gp)/2;let y=VH-n*(bh+gp)-(lnd?VH*.05:VH*.03);
 KV.draw(u,VW,VH,T0,y-8,SAT);
 if(li){btn(bx,y,bw,bh,'▶ 다시 가지러 가기 · '+rankN(li.level)+' Lv '+li.level,()=>contSlot(cfg.last),{pri:true});y+=bh+gp}
 btn(bx,y,bw,bh,li?'다른 사원증으로':'▶ 가지러 가기',()=>{slotSel=-1;go('slots',1);},li?undefined:{pri:true});y+=bh+gp;
 btn(bx,y,bw,bh,'⚔ 온라인 대전',()=>Match.open(),{col:'#7a2f6a'});y+=bh+gp;
-btn(bx,y,hw,bh,'⚙ 설정',()=>go('settings',1));btn(bx+hw+gp,y,hw,bh,'❔ 조작법',()=>go('help',1));
+btn(bx,y,hw,bh,'⚙ 설정',()=>go('settings',1));btn(bx+hw+gp,y,hw,bh,'❔ 조작법',()=>go('help',1));if(DPRotate.can)btn(bx+(hw+gp)*2,y,hw,bh,'화면 회전',()=>DPRotate.toggle());
 return}
 const tt=clamp((T0-titleT0)/.9,0,1),ez=1-Math.pow(1-tt,3);
 u.fillStyle='rgba(0,0,10,.25)';u.fillRect(0,0,VW,VH);
